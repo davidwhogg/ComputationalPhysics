@@ -23,13 +23,22 @@
 \newtheorem{problem}{\problemname}
 \newcommand{\probref}[1]{\problemname~\ref{#1}}
 \theoremstyle{remark}
-\newcommand{\notename}{Note}
+\newcommand{\notename}{Problem Note}
 \newtheorem{note}{\notename}[problem]
 \newcommand{\noteref}[1]{\textit{\notename}~\ref{#1}}
 \newcounter{subpart}[problem]
 \renewcommand{\thesubpart}{\alph{subpart}}
 \newcommand{\subpart}{\par\addvspace{0.75ex}\refstepcounter{subpart}\textsl{(\thesubpart)}~}
 \newcommand{\subpartref}[1]{\textsl{(\ref{#1})}}
+\theoremstyle{definition}
+\newcommand{\menuproblemname}{Menu Problem}
+\newtheorem{menuproblem}{\menuproblemname}
+\renewcommand{\themenuproblem}{\Alph{menuproblem}}
+\newcommand{\menuprobref}[1]{\menuproblemname~\ref{#1}}
+\theoremstyle{remark}
+\newcommand{\menunotename}{Problem Note}
+\newtheorem{menunote}{\menunotename}[menuproblem]
+\newcommand{\menunoteref}[1]{\textit{\menunotename}~\ref{#1}}
 
 % words
 \newcommand{\foreign}[1]{\textsl{#1}}
