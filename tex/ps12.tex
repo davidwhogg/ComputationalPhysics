@@ -30,12 +30,33 @@ Choose three different problems from the menu and do them.
 
 \noindent
 ---------
-\begin{menuproblem}[Fluids]
-  A problem on convection.
+\begin{menuproblem}[Convolution]
+  Make a one-dimensional grid of 1000 points in the $x$ direction.
+  At each point, make a $y$ value that is a one-dimensional Gaussian with width parameter $\sigma=3$\,pixels, centered at mean position $\mu=37$\,pixels.
+  Add to all the $y$ point a constant, say 0.5, just so the pixel values don't sit exactly at $y=0$.
+  These $x,y$ points are your ``data.''
+  Now we are going to use \code{numpy} convolution methods to convolve the data with different kernels.
+  \subpart
+  Design a convolution kernel that makes the Gaussian \emph{wider}, run it on the data, and plot $y$ \vs\ $x$ before and after convolution.
+  \subpart
+  Design a convolution kernel that moves the Gaussian 5 pixels \emph{to the left}, run it on the data, and plot $y$ \vs\ $x$ before and after this convolution.
+  \subpart
+  Design a convolution kernel that makes the Gaussian \emph{narrower}, run it on the data, and plot the before and after again.
+  \subpart
+  Design a convolution kernel that makes three copies of the Gaussian, one shifted 7 pixels to the left and one 5 pixels to the right, run it and plot the before and after again.
 \end{menuproblem}
 
-\begin{menuproblem}[Convolution]
-  A problem on convolution.
+\begin{menuproblem}[Fluids]
+  Write an exceedingly simple fluid dynamics code on a rectangular grid of square cells, maybe 16 in the vertical direction and 48 in the horizontal direction.
+  Each square of cell contains the ``same amount'' of fluid, but it is subject to a bouyancy force that depends on its temperature.
+  Assume that the flow is non-inertial (viscosity dominated), such that velocity is just proportional to force.
+  Make the boundary conditions cyclic (toroidal) on the boundaries on the left and right sides, and make the boundaries hard walls on the top and bottom surfaces; permit free transverse velocity at the top and bottom surfaces.
+  Maintain the top boundary to one constant temperature and all the cells on the bottom boundary to one constant, higher temperature.
+  The standard solution for this problem to use a stream function and what's called the Boussinesq approximation, which ensures that the flow is incompressible.
+  Look it up on the internets and understand it, but build your own implementation.
+  Make plots of the stream function and the velocity field for different temperature settings,
+  at least one where the convection pattern is ``simple'' and one where the convection pattern gets crazy.
+  To plot the velocity field, put an arrow in each cell.
 \end{menuproblem}
 
 \begin{menuproblem}[Philosophy]
@@ -44,15 +65,24 @@ Choose three different problems from the menu and do them.
   Be sure to cite your sources as per Course and \psname\ policies.
 \end{menuproblem}
 
-
+\begin{menuproblem}[Computer vision]
+  On Discord(tm), Polet will post a tiny image of a faint point source (a high redshift quasar actually!) from an infrared imaging camera on the NASA JWST project.
+  Your job is to make a model of this image that is a tiny two-dimensional Gaussian blob on a DC (uniform) background level.
+  Figure out how to read in Polet's image (get help on Discord), and figure out how to make a synthetic image that is the same size, but which contains a little two-dimensional Gaussian blob.
+  Now find the parameters of this Gaussian (it has an amplitude, a vector position, and a 2-tensor Hermitian variance; 6 total parameters) plus the background level (1 more parameter) to minimize the sum of squares of the difference between the quasar image and your synthetic model.
+  Plot the data, your model, and the difference.
+  For the data and model use the \code{gray} colormap, stretched identically (that is, setting \code{vmin} and \code{vmax} identically in \code{imshow}).
+  For the difference use the \code{RdBu} colormap, stretched usefully.
+\end{menuproblem}
 
 \begin{menuproblem}[Gambling]\label{prob:rps}
-  Write an \emph{opponent} who plays rock--paper--scissors by outputting, independently, \code{"rock"} with probability 0.2, \code{"paper"} with probability 0.3, and \code{"scissors"} with probability 0.5.
-  Write a \emph{Bayesian player} who learns to play against the opponent, also by randomly outputting the three words but updating its probabilities according to its observations of \emph{opponent}.
+  Write a \emph{Dumb player} who plays rock--paper--scissors by outputting, independently, \code{"rock"} with probability 0.2, \code{"paper"} with probability 0.3, and \code{"scissors"} with probability 0.5.
+  Write a \emph{Bayesian player} who learns to play against an opponent, outputting the ``best'' word but updating its beliefs about the probabilities of different opponent moves through observations of its opponent.
   Implement a Bayesian multinomial updating rule that you can find on the internet.
   Over time, does \emph{Bayesian} learn good probabilities?
   When \emph{Bayesian} acts, \emph{Bayesian} should play the move that maximizes its \emph{posterior expected revenue}.
-  Now write a \emph{tit-for-tat player} who just always plays whatever would have beaten \emph{opponent} on the last hand. That is, if opponent plays \code{"rock"} on hand 34, then \emph{tit-for-tat} plays \code{"paper"} on hand 35.
+
+  Now write a \emph{Tit-for-tat player} who just always plays whatever would have beaten its opponent on the last hand. That is, if its opponent plays \code{"rock"} on hand 34, then \emph{Tit-for-tat} plays \code{"paper"} on hand 35.
   Which player is most successful in all three head-to-head matchups? Make your tournaments 1000 hands long each.
 \end{menuproblem}
 
