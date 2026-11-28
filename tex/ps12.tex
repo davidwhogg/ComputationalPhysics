@@ -46,33 +46,74 @@ Choose three different problems from the menu and do them.
   Design a convolution kernel that makes three copies of the Gaussian, one shifted 7 pixels to the left and one 5 pixels to the right, run it and plot the before and after again.
 \end{menuproblem}
 
-\begin{menuproblem}[Fluids]
-  Write an exceedingly simple fluid dynamics code on a rectangular grid of square cells, maybe 16 in the vertical direction and 48 in the horizontal direction.
-  Each square of cell contains the ``same amount'' of fluid, but it is subject to a bouyancy force that depends on its temperature.
-  Assume that the flow is non-inertial (viscosity dominated), such that velocity is just proportional to force.
-  Make the boundary conditions cyclic (toroidal) on the boundaries on the left and right sides, and make the boundaries hard walls on the top and bottom surfaces; permit free transverse velocity at the top and bottom surfaces.
-  Maintain the top boundary to one constant temperature and all the cells on the bottom boundary to one constant, higher temperature.
-  The standard solution for this problem to use a stream function and what's called the Boussinesq approximation, which ensures that the flow is incompressible.
-  Look it up on the internets and understand it, but build your own implementation.
-  Make plots of the stream function and the velocity field for different temperature settings,
-  at least one where the convection pattern is ``simple'' and one where the convection pattern gets crazy.
-  To plot the velocity field, put an arrow in each cell.
-\end{menuproblem}
-
 \begin{menuproblem}[Philosophy]
   Do your research and try to write a concise definition of the ``way of living'' called \emph{effective altruism}.
   Then make a concise argument either for or against this way of living.
   Be sure to cite your sources as per Course and \psname\ policies.
 \end{menuproblem}
 
+\begin{menuproblem}[Chaos]
+  Look up how you build the Mandelbrot set. It's a simple iterated algorithm.
+  Make some sweet plots of the set.
+  Figure out places in the coordinate space to zoom in, and zoom in.
+  Make a plot that shows a zoomed out view of the landscape, with rectangular regions superimposed labeled with letters,
+  and then show the zoomed-in views of the rectangular regions.
+  You will not want to compute the whole thing at high resolution; or, anyway, think about how to compute the zoomed-in
+  regions at much higher resolution than the zoomed-out plot.
+\end{menuproblem}
+
+\begin{menuproblem}[Density estimation]\label{prob:density}
+  Take the two data sets (training and test) available at XXXXX and plot them as scatter plots.
+  Now make a function \code{kde()} that does a kernel density estimate of the density, given the training data.
+  For this you will need to look up an algorithm, choose a kernel, and set kernel parameters.
+  If in doubt, choose a circular Gaussian kernel and the only parameter is the $\sigma$ of that Gaussian.
+  Now add to your scatter plot of the test data a contour plot of the smooth density estimate created from the training data,
+  with the kernel $\sigma$ set to something sensible.
+  
+  By the way, for what follows, it is important that your kernel be designed such that it integrates to unity; that is,
+  \begin{align}
+    \int K(x,y;\sigma)\,\dd x\,\dd y &= 1 \quad \text{for all $\sigma$} ~.
+  \end{align}
+  Now plot the mean density at the locations of the test data as a function of $\sigma$.
+  What is the ``best'' value of $\sigma$? Values too small won't generalize well, and values too large won't make specific enough predictions.
+\end{menuproblem}
+
+\begin{menunote}
+  If you want to learn more:
+  Look at how leave-one-out cross-validation compares to the train--test move in terms of predictive accuracy.
+  That is, could you have found the best $\sigma$ without having a separate test set?
+\end{menunote}
+
+\begin{menuproblem}[Unsupervised machine learning]
+  There is a beautiful clustering algorithm called \emph{k-means}.
+  Basically, you have $K$ centers, and every point is assigned to the closest of its centers.
+  Then each center is refined to the mean of the points associated to it.
+  Look up this algorithm and implement it.
+  Run k-means on the training data used in \menuprobref{prob:density}, for $K\in[2, 4, 8, 16]$.
+  Plot the data as a scatter plot, colored by cluster assignment, for each case.
+
+  Now assign the test data to the $K$ clusters.
+  That is, do the point assignment, but don't update the centers with the test data.
+  Which $K$ does the best, and by what quantitative criterion did you decide that?
+\end{menuproblem}
+
 \begin{menuproblem}[Computer vision]
-  On Discord(tm), Polet will post a tiny image of a faint point source (a high redshift quasar actually!) from an infrared imaging camera on the NASA JWST project.
+  On Discord(tm), Polet will post a tiny image of a faint point source (a high redshift quasar actually!) from an infrared imaging camera on the NASA \textsl{JWST} Spacecraft.
   Your job is to make a model of this image that is a tiny two-dimensional Gaussian blob on a DC (uniform) background level.
   Figure out how to read in Polet's image (get help on Discord), and figure out how to make a synthetic image that is the same size, but which contains a little two-dimensional Gaussian blob.
   Now find the parameters of this Gaussian (it has an amplitude, a vector position, and a 2-tensor Hermitian variance; 6 total parameters) plus the background level (1 more parameter) to minimize the sum of squares of the difference between the quasar image and your synthetic model.
   Plot the data, your model, and the difference.
   For the data and model use the \code{gray} colormap, stretched identically (that is, setting \code{vmin} and \code{vmax} identically in \code{imshow}).
   For the difference use the \code{RdBu} colormap, stretched usefully.
+\end{menuproblem}
+
+\begin{menuproblem}[Fourier series]
+  Take the lightcurve data that Nana puts on the Discord(tm), figure out how to plot it, and plot it ($y$ \vs\ $t$).
+  For your axes: $y$ is dimensionless brightness relative to median, and $t$ is time in days.
+  There is a periodic signal in these data, which are real data from the NASA \textsl{Kepler} Mission.
+  Using whatever tools you have, find the signal, and plot the data ``folded'' at the relevant period.
+  That is, make a scatter plot of $y$ \vs\ $(t \mod T)$, where $T$ is the period of the signal.
+  Choose your point size and transparency so you can see it.
 \end{menuproblem}
 
 \begin{menuproblem}[Gambling]\label{prob:rps}
@@ -91,5 +132,18 @@ Choose three different problems from the menu and do them.
   You might consider permitting the players to have access to the history of past hands in the tournament so they can make good decisions next time.
 \end{menunote}
 
+\begin{menuproblem}[Fluids]
+  Write an exceedingly simple fluid dynamics code on a rectangular grid of square cells, maybe 16 in the vertical direction and 48 in the horizontal direction.
+  Each square of cell contains the ``same amount'' of fluid, but it is subject to a bouyancy force that depends on its temperature.
+  Assume that the flow is non-inertial (viscosity dominated), such that velocity is just proportional to force.
+  Make the boundary conditions cyclic (toroidal) on the boundaries on the left and right sides, and make the boundaries hard walls on the top and bottom surfaces; permit free transverse velocity at the top and bottom surfaces.
+  Maintain the top boundary to one constant temperature and all the cells on the bottom boundary to one constant, higher temperature.
+
+  The standard solution for this problem to use a stream function and what's called the Boussinesq approximation, which ensures that the flow is incompressible.
+  Look it up on the internets and understand it, but build your own implementation.
+  Make plots of the stream function and the velocity field for different temperature settings,
+  at least one where the convection pattern is ``simple'' and one where the convection pattern gets crazy.
+  To plot the velocity field, put an arrow in each cell.
+\end{menuproblem}
 
 \end{document}
