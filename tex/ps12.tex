@@ -1,0 +1,65 @@
+\documentclass[12pt]{article}
+\input{computational}
+\begin{document}
+
+\startps{12}
+Due Friday 2026 December 4 at 18:00 on Brightspace.
+Be sure to explicitly give credit where it is due, on all problems.
+Also credit buddies, web pages, and LLMs (as per course policy).
+Failure to give explicit credits will result in points deducted.
+
+Note that this problem set is a bit different from the previous problem sets,
+because you have a menu of problems to choose from.
+Choose three different problems from the menu and do them.
+
+\begin{problem}
+  something on data management
+\end{problem}
+
+\begin{problem}
+  Choose one problem from the list of problems below.
+\end{problem}
+
+\begin{problem}
+  Choose a different problem from the list of problems below.
+\end{problem}
+
+\begin{problem}
+  Choose yet a different problem from the list of problems below.
+\end{problem}
+
+\noindent
+---------
+\begin{menuproblem}[Fluids]
+  A problem on convection.
+\end{menuproblem}
+
+\begin{menuproblem}[Convolution]
+  A problem on convolution.
+\end{menuproblem}
+
+\begin{menuproblem}[Philosophy]
+  Do your research and try to write a concise definition of the ``way of living'' called \emph{effective altruism}.
+  Then make a concise argument either for or against this way of living.
+  Be sure to cite your sources as per Course and \psname\ policies.
+\end{menuproblem}
+
+
+
+\begin{menuproblem}[Gambling]\label{prob:rps}
+  Write an \emph{opponent} who plays rock--paper--scissors by outputting, independently, \code{"rock"} with probability 0.2, \code{"paper"} with probability 0.3, and \code{"scissors"} with probability 0.5.
+  Write a \emph{Bayesian player} who learns to play against the opponent, also by randomly outputting the three words but updating its probabilities according to its observations of \emph{opponent}.
+  Implement a Bayesian multinomial updating rule that you can find on the internet.
+  Over time, does \emph{Bayesian} learn good probabilities?
+  When \emph{Bayesian} acts, \emph{Bayesian} should play the move that maximizes its \emph{posterior expected revenue}.
+  Now write a \emph{tit-for-tat player} who just always plays whatever would have beaten \emph{opponent} on the last hand. That is, if opponent plays \code{"rock"} on hand 34, then \emph{tit-for-tat} plays \code{"paper"} on hand 35.
+  Which player is most successful in all three head-to-head matchups? Make your tournaments 1000 hands long each.
+\end{menuproblem}
+
+\begin{menunote}
+  \menuprobref{prob:rps} requires that you build some kind of framework in which players can play this game against one another, and in which the \emph{Bayesian} can learn, and in which the \emph{tit-for-tat} player can remember what happened last time.
+  You might consider permitting the players to have access to the history of past hands in the tournament so they can make good decisions next time.
+\end{menunote}
+
+
+\end{document}
