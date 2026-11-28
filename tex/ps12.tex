@@ -63,7 +63,10 @@ Choose three different problems from the menu and do them.
 \end{menuproblem}
 
 \begin{menuproblem}[Density estimation]\label{prob:density}
-  Take the two data sets (training and test) available at XXXXX and plot them as scatter plots.
+  Take the two data sets (training and test) available \href{https://drive.google.com/file/d/1GIdmj3TH1fLvsMGjBPN3gFJM7WfAHa2d/view?usp=sharing}{here} in one pickle file called \code{"ps12_density.pkl"} and plot them as scatter plots.
+  \begin{lstlisting}
+  with open("ps12_density.pkl", "rb") as f:
+      train, test = pickle.load(f)\end{lstlisting}
   Now make a function \code{kde()} that does a kernel density estimate of the density, given the training data.
   For this you will need to look up an algorithm, choose a kernel, and set kernel parameters.
   If in doubt, choose a circular Gaussian kernel and the only parameter is the $\sigma$ of that Gaussian.
