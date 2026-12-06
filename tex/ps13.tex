@@ -5,7 +5,7 @@
 \startps{12}
 Due Friday 2026 December 11 at 18:00 on Brightspace.
 Be sure to explicitly give credit where it is due, on all problems.
-Also credit buddies, web pages, and LLMs (as per course policy).
+Also give credit to buddies, web pages, and LLMs (as per course policy).
 Failure to give explicit credits will result in points deducted.
 
 Note that this \psname{} is your last required work for this class.
@@ -13,8 +13,8 @@ It has been Prof Hogg's pleasure to teach this class; he learned at least as muc
 as you all did.
 Please make sure you fill out the course evaluation form that you have been sent by the College.
 
-In what follows, you can choose any from the menu problems below, \emph{or} you can choose
-any from the Menu Problems from \psname~12 that you \emph{did not do previously}.
+In what follows, you can choose any from the Menu Problems below, \emph{or} you can choose
+any from the Menu Problems from \psname~12 that you \emph{have not done previously}.
 
 \begin{problem}
   Choose one problem from the list of Menu Problems.
@@ -67,20 +67,12 @@ any from the Menu Problems from \psname~12 that you \emph{did not do previously}
   Conclude something? Come see Prof Hogg, because this could lead to a publishable paper.
 \end{menuproblem}
 
-\begin{menuproblem}[computer vision]
-  foo
-\end{menuproblem}
-
 \begin{menuproblem}[independent components analysis]
   Do \menuprobref{prob:pca}.
   Now do it again, using the bog-standard implementation of independent components analysis (ICA)
   implemented in \code{scikit-learn}.
   You should be able to re-do all parts.
   What's different? Is it better? Do you have an intuition as to why?
-\end{menuproblem}
-
-\begin{menuproblem}[symmetry]
-  foo
 \end{menuproblem}
 
 \begin{menuproblem}[complexity]
@@ -111,16 +103,23 @@ any from the Menu Problems from \psname~12 that you \emph{did not do previously}
   The grid has $N\times N$ masses, so there are $N+1$ springs in each direction, for a total of $N^2$ masses and $(N+1)^2$ springs.
   Importantly, $L>(N+1)\,\ell_0$, so all the springs, at equilibrium, are stretched.
 
-  This is a model of a square drum!
+  This is a model of a square drum head, stretched tight.
   
-  Now write down the correct expression for the potential energy and re-do the problem for, say, $N=10$ and $L=(N+2)\,\ell_0$.
+  Now write down the correct expression for the potential energy and re-do the problem for, say, $N=10$ and $L=(N+3)\,\ell_0$.
   Make your expression correct only for tiny perturbations (small-angle, small-displacement approximations) and ignore gravity ($g=0$).
-  Make gorgeous plots of all the normal modes, ordered by frequency.
+  Make gorgeous plots of all the normal modes you can stand to make (at least 50), ordered by frequency.
+
   Oh and one more thing: The masses can move in any direction ($x, y, z$).
   So there are more degrees of freedom, and more modes.
   That complexifies your visualization problem.
   Visualize the living s------ out of it.
+  Your answers will depend on $k$; choose a good $k$. What happens as you make $k$ large?
 \end{menuproblem}
+
+\begin{menunote}
+  The small-displacement linear expression involves the small-angle approximation.
+  If you want help, come by office hours.
+\end{menunote}
 
 \begin{menunote}
   I will be disappointed, but we will still grade it for full credit, if you put your square in the $x$--$y$ plane and only consider $z$-direction perturbations.
