@@ -35,24 +35,36 @@ any from the Menu Problems from \psname~12 that you \emph{did not do previously}
 \noindent
 ---------
 \setcounter{menuproblem}{9}
-\begin{menuproblem}[philosophy]
-  foo
+\begin{menuproblem}[dimensionality reduction]\label{prob:pca}
+  Grab the ESA \textsl{Gaia} RVS spectral data set that Prof Hogg puts on the Discord this week.
+  It should contain about 40,000 spectra.
+  Split the data set into a training set ($3/4$) and a test set ($1/4$) with a random assigmnent
+  Run principal components analysis (PCA) on the training-set data set with the number of PCA basis components set to $K=300$.
+  plot the basis functions you get, in order from highest importance to lowest, and note the point at which they seem to ``go wrong,'' if they ever do?
+
+  Now look at how well the test-set data and training-set data are reconstructed with the PCA basis, as a function of $K$.
+  Use the root-mean-square deviation as the test of ``how well'' the reconstruction is working.
+  You don't have to re-run PCA; you can just use the first $K$ components.
+  You should find that the training-set data are better reconstructed, always, as $K$ increases.
+  However, the test-set data should show a minimum. Where is it?
+
+  Choose a good $K$ and make a plot of the test-set  object that is best reconstructed by the basis, and the test-set object that is worst reconstructed.
+  In your plots, plot the data in black and the reconstruction in red.
+  Explain how your results relate to the statistical concept of denoising.
 \end{menuproblem}
 
-\begin{menuproblem}[dimensionality reduction]
-  foo
-\end{menuproblem}
-
-\begin{menuproblem}[information theory]
-  foo
-\end{menuproblem}
-
-\begin{menuproblem}[denoising]
-  foo
-\end{menuproblem}
+\begin{menunote}
+  If you want to see a replacement for PCA that doesn't have the same pathologies, check out the recent paper by Hilder and Casey and Prof Hogg about robust heterskedastic matrix factorization.
+\end{menunote}
 
 \begin{menuproblem}[ESA \textsl{Gaia} data]
-  foo
+  Go to the ESA \textsl{Gaia} Archive and perform a join the DR4 data between the exoplanet candidate table and the variable-star table.
+  Find stars that are classified as periodic variables but also classified as exoplanet hosts.
+  Extract the ``epoch photometry'' data for each object you find (Nana can help with this; she's done it before).
+  Fold the photometric light curve at two periods:
+  Fold it at the period of the variability according to the variable-star table.
+  Fold it at the period of the exoplanet candidate orbit.
+  Conclude something? Come see Prof Hogg, because this could lead to a publishable paper.
 \end{menuproblem}
 
 \begin{menuproblem}[computer vision]
@@ -60,7 +72,11 @@ any from the Menu Problems from \psname~12 that you \emph{did not do previously}
 \end{menuproblem}
 
 \begin{menuproblem}[independent components analysis]
-  foo
+  Do \menuprobref{prob:pca}.
+  Now do it again, using the bog-standard implementation of independent components analysis (ICA)
+  implemented in \code{scikit-learn}.
+  You should be able to re-do all parts.
+  What's different? Is it better? Do you have an intuition as to why?
 \end{menuproblem}
 
 \begin{menuproblem}[symmetry]
@@ -68,15 +84,93 @@ any from the Menu Problems from \psname~12 that you \emph{did not do previously}
 \end{menuproblem}
 
 \begin{menuproblem}[complexity]
-  foo
+  Look back at the logistic-map problem you did in \psname~8.
+  Now we are going to ask: How random are the random sequences that map produces?
+  Resurrect your code and, as a function of the control parameter $r$, produce a sequence
+  of 10,000 numbers from the map.
+  Each sequence should be started from initial $x_0=0.5$, and you should burn the first 100 elements of the sequence; that is, make 10,100 numbers and drop the first 100.
+  Now run a good compression algorithm on your 10,000-number sequences using the Python \code{zlib} or \code{bz2} package.
+  Plot the compression percentage or factor as a function of control paramter $r$.
+  Explain how your results relate to what we did in \psname~8, and also how they relate to the concept of Kolmogorov complexity.
+\end{menuproblem}
+
+\begin{menuproblem}[philosophy]
+  Re-answer Menu Problem~B, but do so entirely within the context of the Categorical Imperative.
+  That is, what does the Categorical Imperative have to say about Effective Altruism?
+  Don't be sloppy about what that is; be precise.
 \end{menuproblem}
 
 \begin{menuproblem}[normal modes]
-  foo
+  Remember the vibrating plate model that we did in \psname~5 (maybe)?
+  The math you used for that problem was \emph{totally wrong}.
+  Let's re-do it with correct math.
+
+  Here's the correct problem:
+  Imagine that you have a set of springs of spring constant $k$ and rest length $\ell_0$ connecting masses of mass $m$ in a square $N\times N$ grid.
+  The grid is inside a square of side length $L$ and tethered to all sides of the grid by the same standard strings.
+  The grid has $N\times N$ masses, so there are $N+1$ springs in each direction, for a total of $N^2$ masses and $(N+1)^2$ springs.
+  Importantly, $L>(N+1)\,\ell_0$, so all the springs, at equilibrium, are stretched.
+
+  This is a model of a square drum!
+  
+  Now write down the correct expression for the potential energy and re-do the problem for, say, $N=10$ and $L=(N+2)\,\ell_0$.
+  Make your expression correct only for tiny perturbations (small-angle, small-displacement approximations) and ignore gravity ($g=0$).
+  Make gorgeous plots of all the normal modes, ordered by frequency.
+  Oh and one more thing: The masses can move in any direction ($x, y, z$).
+  So there are more degrees of freedom, and more modes.
+  That complexifies your visualization problem.
+  Visualize the living s------ out of it.
 \end{menuproblem}
 
-\begin{menuproblem}[physical optics]
-  foo
+\begin{menunote}
+  I will be disappointed, but we will still grade it for full credit, if you put your square in the $x$--$y$ plane and only consider $z$-direction perturbations.
+  But it is \emph{way cooler} if you consider all three directions.
+\end{menunote}
+
+\begin{menunote}
+  What do I mean by ``ignore gravity''? What dimensionless number must be small if gravity can be ignored? It has to be something that involves only $g, m, \ell_0, k$.
+\end{menunote}
+
+\begin{menuproblem}[gambling]
+  Solve (maybe you already have solved) Menu Problem~H.
+  Now make a \emph{Smart Bayesian} player that learns a \emph{conditional probability} of it's opponent move, given the last move.
+  That is, there are nine possible outcomes of the previous hand: \code{(rock, rock)}, \code{(rock, paper)}, \code{(rock, scissors)}, \code{(paper, rock)}, and so on, and there are three possible moves.
+  If \emph{Smart Bayesian} updates all 27 conditional probabilities, does the player crush \emph{Tit-for-tat} and \emph{Dumb}?
+  If not, why not?
 \end{menuproblem}
+
+\begin{menunote}
+  If you really want to go to town, consider symmetrizing, such that the \emph{Smart Bayesian}'s probabilities are symmetric to the rotation \code{rock}$\rightarrow$\code{paper}$\rightarrow$\code{scissors}$\rightarrow$\code{rock}.
+  Does that symmetrization help or hurt against each of the two other opponents?
+  How could the \emph{Smart Bayesian} learn whether or not to symmetrize?
+\end{menunote}
+
+\begin{menuproblem}[physical optics]
+  An ideal telescope, focused optimally, has a point-spread function that is the (square of the) Fourier transform of the entrance aperture.
+  What is the theoretical point-spread function expected for a circular-mirror telescope of diameter $D=8.4\,\m$, for an observation made at $\lambda=5\,\micron$ wavelength?
+  Make a two-dimensional image of it, with axes that are correct in arcseconds.
+  You can do this by making a two-dimensional image of the entrance aperture (put zeros outside the aperture and ones inside the aperture, in a large square domain), and then fourier transforming it.
+  If you have done it correctly, you should see Airy rings, and the central spot should be roughly $\lambda/D$ in size.
+
+  The Large Binocular Telescope has two circular mirrors of diameter 8.4\,m, separated (center to center) by 14.4\,m.
+  This telescope can work in an interferometry mode, where both telescopes are in phase with each other (or you can think of it as one monolithic telescope mirror of a weird diconnected shape).
+  What is its ideal point-spread function?
+  Compute it, make an image of it.
+  Now see if you can find a picture of it on the web!
+
+  The NASA \textsl{JWST} has a mirror that is approximately hexagonal, with a diameter of something like $6.4\,\m$.
+  What is its ideal point-spread function at $\lambda=5\,\micron$?
+  Make a two-dimensional image of it.
+
+  Finally, add in a hexagonal spider secondary support that obscures part of the \textsl{JWST} mirror, and re-make the ideal PSF.
+  You might have to look it up. Don't try to get it exact, just get something that looks reasonable.
+  Does the obscuration by the spider generate the expected snowflake?
+\end{menuproblem}
+
+\begin{menunote}
+  There are units issues here.
+  Make your telescope aperture images on a large canvas (like $256\times 256$, say) to see the effects.
+  Ask on Discord if you get lost.
+\end{menunote}
 
 \end{document}
